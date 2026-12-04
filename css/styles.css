@@ -229,16 +229,14 @@ p.sech{color:var(--soft);font-size:14px;margin-bottom:14px;max-width:62em}
 .nm g[role=button] circle.ring{fill:none;stroke-dasharray:3 4;opacity:.6}
 .nm g[role=button][aria-pressed=true] circle.core{stroke-width:4}
 .nm .tag{font-family:var(--f-mono);font-size:11px;font-weight:700}
-.qv{--q:color-mix(in srgb,var(--pc) 70%,var(--ink))}
 .qv-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .qv-steps span{font:600 12px var(--f-label);padding:5px 11px;border-radius:999px;background:var(--hair-2);color:var(--faint);border:1px solid var(--line);transition:background .2s,color .2s}
-.qv-steps span.done{background:color-mix(in srgb,var(--pc) 14%,transparent);color:var(--ink)}
+.qv-steps span.done{color:var(--ink)}
 .qv-steps span.on{background:var(--pc);color:#fff;border-color:var(--pc)}
 .qv-chain{display:flex;align-items:stretch;overflow-x:auto;padding:8px 8px 14px 2px;scroll-behavior:smooth}
-.qb{flex:none;width:178px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink);background:var(--card-2);border:2px solid var(--line);border-radius:var(--r-sm);padding:10px 11px 9px;cursor:pointer;
-  box-shadow:5px 5px 0 color-mix(in srgb,var(--pc) 28%,transparent);transition:transform .2s,box-shadow .2s,border-color .2s;animation:enter .35s ease}
+.qb{flex:none;width:178px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:10px 11px 9px;cursor:pointer;transition:transform .2s,border-color .2s;animation:enter .35s ease}
 .qb:hover{transform:translateY(-2px)}
-.qb.sel{border-color:var(--pc);transform:translateY(-3px);box-shadow:5px 7px 0 color-mix(in srgb,var(--pc) 45%,transparent)}
+.qb.sel{border-color:var(--pc);transform:translateY(-3px)}
 .qb:focus-visible{outline:3px solid var(--pc);outline-offset:3px}
 .qb-top{display:flex;justify-content:space-between;align-items:baseline}
 .qb-top b{font:800 14px var(--f-display)}
@@ -250,9 +248,11 @@ p.sech{color:var(--soft);font-size:14px;margin-bottom:14px;max-width:62em}
 .qid{display:flex;flex-direction:column;align-items:center;gap:3px}
 .qid small{font:600 9.5px var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .qid svg{width:34px;height:34px;border-radius:5px;box-shadow:0 0 0 1px var(--line)}
+.qid svg .bg,.qv-h svg .bg{fill:var(--hair-2)}
+.qid svg .c,.qv-h svg .c{fill:var(--pc)}
 .qid code{font:500 10.5px var(--f-mono);color:var(--soft)}
-.qb.bad{border-color:var(--alert);background:color-mix(in srgb,var(--alert) 9%,var(--card-2));box-shadow:5px 5px 0 color-mix(in srgb,var(--alert) 35%,transparent);animation:qshake .45s ease both}
-.qb.tam{border-color:var(--amber);box-shadow:5px 5px 0 color-mix(in srgb,var(--amber) 40%,transparent)}
+.qb.bad{border-color:var(--alert);background:rgba(196,86,107,.08);animation:qshake .45s ease both}
+.qb.tam{border-color:var(--amber)}
 .qb.tam .qb-flag{background:var(--amber)}
 .qb.mining .qid:last-child rect.c{animation:qflick .22s steps(2) infinite}
 .qb.mining .qid:last-child code{opacity:.35}
@@ -266,7 +266,7 @@ p.sech{color:var(--soft);font-size:14px;margin-bottom:14px;max-width:62em}
 .qlink.broken b{opacity:1}
 .qv-ctl{margin:2px 0 4px}
 .qv-ctl button:disabled{opacity:.45;cursor:not-allowed}
-.qv-in{margin:12px 0 22px;padding:14px 16px;border:1.5px dashed var(--hair);border-radius:var(--r-sm);background:color-mix(in srgb,var(--pc) 5%,transparent)}
+.qv-in{margin:12px 0 22px;padding:14px 16px;border:1.5px dashed var(--hair);border-radius:var(--r-sm);background:var(--bg)}
 .qv-in .kick{margin:0 0 8px;color:var(--pc)}
 .qv-in dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0;font-size:13.5px;align-items:center}
 .qv-in dt{font:500 12px var(--f-mono);color:var(--faint)}
