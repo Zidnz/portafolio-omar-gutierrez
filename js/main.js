@@ -480,13 +480,13 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go],
   m.innerHTML='<div class="qv"><div class="qv-steps" id="qv-steps" aria-label="Pasos de cada pago">'+['Firma RSA','Verificación','Débito y crédito','Hash SHA-256','Bloque en la cadena'].map(function(s){return'<span>'+s+'</span>'}).join('')+'</div>'+
     '<div class="qv-chain" id="qc-chain" aria-live="polite"></div>'+
     '<div class="seg qv-ctl"><button type="button" id="qc-add" aria-pressed="true">+ Enviar transacción</button><button type="button" id="qc-bad" aria-pressed="false">Alterar un bloque viejo</button><button type="button" id="qc-remine" aria-pressed="false">Recalcular los hashes</button><button type="button" id="qc-fix" aria-pressed="false">Restaurar</button></div>'+
-    '<p class="note" id="qc-msg"></p><div class="qv-in" id="qv-in"></div></div>'+
+    '<p class="note" id="qc-msg"></p><div class="qv-in" id="qv-in"></div>'+
     '<div class="sim-grid"><div><canvas id="qs" height="230" aria-label="Precio simulado de QchauCoin durante 180 días"></canvas>'+
-    '<div class="legend"><span><i style="background:'+K.amber+'"></i>Precio con pánico</span><span><i style="background:'+K.lav+'"></i>Precio sin pánico</span><span>Línea punteada: precio objetivo R = 1</span></div></div>'+
+    '<div class="legend"><span><i style="background:#d9ac4f"></i>Precio con pánico</span><span><i style="background:#2dcd84"></i>Precio sin pánico</span><span>Línea punteada: precio objetivo R = 1</span></div></div>'+
     '<div><div class="ctl"><label for="qs-a">Fuerza del respaldo (α) <output id="qs-a-o"></output><input id="qs-a" type="range" min="0.02" max="0.5" step="0.01" value="0.18"></label>'+
     '<label for="qs-s">Caída por pánico en el día 60 <output id="qs-s-o"></output><input id="qs-s" type="range" min="0" max="40" step="1" value="20"></label></div>'+
     '<div class="read"><div><b id="qs-min" class="num">0</b><small>precio mínimo</small></div><div><b id="qs-rec" class="num">0</b><small>días para recuperarse</small></div><div><b id="qs-end" class="num">0</b><small>precio al día 180</small></div></div>'+
-    '<p class="note">β = 0.55 y γ = 0.75, como en el script del proyecto. Recuperación: días hasta quedar a menos de 0.01 de la trayectoria sin pánico.</p></div></div>';
+    '<p class="note">β = 0.55 y γ = 0.75, como en el script del proyecto. Recuperación: días hasta quedar a menos de 0.01 de la trayectoria sin pánico.</p></div></div></div>';
   /* cadena visual: huellas de pixel art de cada hash SHA-256 */
   function hsh(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<s.length;i++){var ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
     h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
@@ -556,7 +556,8 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go],
   $('qc-fix').onclick=function(){if(busy)return;B.forEach(function(b){b.amt=b.amt0;b.p=b.p0;b.h=b.h0});remined=false;steps(STEPS.length);draw()};
   mk(0,0,0).then(function(){return mk('Ana','Luis',25)}).then(function(){return mk('Luis','Sofía',10)}).then(function(){return mk('Sofía','Diego',40)})
     .then(function(){sel=1;steps(STEPS.length);draw()});
-  /* precio */
+  /* precio (paleta de la wallet) */
+  var W={soft:'#9cbcac',hair:'rgba(156,188,172,.16)',ink:'#e6f4ec',base:'#2dcd84',panic:'#d9ac4f',alert:'#ff6b6b'};
   var cv=$('qs'),Bt=.55,G=.75,R=1,D=180;
   function sim(a,sh){var p=1,s=[];for(var t=0;t<=D;t++){if(t===60)p*=(1-sh);s.push(p);p+=a*(R-p)+Bt*(.02*Math.sin(t/6)+.01)-G*(.004+.002*Math.sin(t/12))}return s}
   function upd(){var a=+$('qs-a').value,sh=+$('qs-s').value/100,s=sim(a,sh),b=sim(a,0),rec=null;
@@ -565,13 +566,13 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go],
     $('qs-min').textContent=Math.min.apply(null,s).toFixed(2);$('qs-rec').textContent=rec===null?'> 120':rec;$('qs-end').textContent=s[D].toFixed(2);
     var o=fit(cv),x=o.x,w=o.w,h=o.h,pl=34,pr=10,pt=10,pb=24,lo=.55,hi=1.25;
     function X(t){return pl+(w-pl-pr)*t/D}function Y(v){return pt+(h-pt-pb)*(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo)}
-    x.clearRect(0,0,w,h);x.font='11px "DM Mono",monospace';x.fillStyle=K.soft;x.lineWidth=1;
-    [.6,.8,1,1.2].forEach(function(v){x.strokeStyle=K.hair;x.beginPath();x.moveTo(pl,Y(v));x.lineTo(w-pr,Y(v));x.stroke();x.textAlign='right';x.fillText(v.toFixed(1),pl-5,Y(v)+4)});
+    x.clearRect(0,0,w,h);x.font='11px "DM Mono",monospace';x.fillStyle=W.soft;x.lineWidth=1;
+    [.6,.8,1,1.2].forEach(function(v){x.strokeStyle=W.hair;x.beginPath();x.moveTo(pl,Y(v));x.lineTo(w-pr,Y(v));x.stroke();x.textAlign='right';x.fillText(v.toFixed(1),pl-5,Y(v)+4)});
     x.textAlign='center';[0,60,120,180].forEach(function(t){x.fillText(T('día')+' '+t,Math.max(pl+14,Math.min(w-pr-18,X(t))),h-6)});
-    x.setLineDash([5,4]);x.strokeStyle=K.ink;x.globalAlpha=.5;x.beginPath();x.moveTo(pl,Y(R));x.lineTo(w-pr,Y(R));x.stroke();x.setLineDash([]);x.globalAlpha=1;
-    x.strokeStyle=K.lav;x.lineWidth=1.6;x.beginPath();b.forEach(function(v,t){t?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v))});x.stroke();
-    x.strokeStyle=K.amber;x.lineWidth=2.4;x.beginPath();s.forEach(function(v,t){t?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v))});x.stroke();
-    x.fillStyle=K.alert;x.beginPath();x.arc(X(60),Y(s[60]),5,0,6.283);x.fill();x.fillStyle=K.amber;x.beginPath();x.arc(X(D),Y(s[D]),4,0,6.283);x.fill()}
+    x.setLineDash([5,4]);x.strokeStyle=W.ink;x.globalAlpha=.5;x.beginPath();x.moveTo(pl,Y(R));x.lineTo(w-pr,Y(R));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+    x.strokeStyle=W.base;x.lineWidth=1.6;x.beginPath();b.forEach(function(v,t){t?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v))});x.stroke();
+    x.strokeStyle=W.panic;x.lineWidth=2.4;x.beginPath();s.forEach(function(v,t){t?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v))});x.stroke();
+    x.fillStyle=W.alert;x.beginPath();x.arc(X(60),Y(s[60]),5,0,6.283);x.fill();x.fillStyle=W.panic;x.beginPath();x.arc(X(D),Y(s[D]),4,0,6.283);x.fill()}
   $('qs-a').addEventListener('input',upd);$('qs-s').addEventListener('input',upd);upd();window.addEventListener('resize',upd);
 })();
 applyLook();renderHome();I18N.start();

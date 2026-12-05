@@ -244,6 +244,12 @@ p.sech{color:var(--soft);font-size:14px;margin-bottom:14px;max-width:62em}
 .qv .qlink rect{stroke:#d9ac4f}
 .qv .qlink.broken rect{stroke:#ff6b6b}
 .qv .note{color:#9cbcac}
+.qv .sim-grid{margin:18px 0 14px;padding-top:18px;border-top:1px solid #14402b}
+.qv .sim-grid canvas,:root[data-mode=dark] .qv .sim-grid canvas{background:rgba(3,24,14,.6);border-color:#14402b}
+.qv .read div{background:rgba(3,24,14,.6);border-color:#14402b}
+.qv .read b{color:#d9ac4f}
+.qv .ctl output{color:#e6f4ec}
+.qv .legend{color:#9cbcac}
 .qv-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .qv-steps span{font:600 12px var(--f-label);padding:5px 11px;border-radius:999px;background:var(--hair-2);color:var(--faint);border:1px solid var(--line);transition:background .2s,color .2s}
 .qv-steps span.done{color:var(--ink)}
