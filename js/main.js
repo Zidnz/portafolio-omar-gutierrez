@@ -494,8 +494,8 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go],
   var SUB=window.crypto&&crypto.subtle&&window.TextEncoder;
   function sha(s){if(SUB)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});
     var h='',k=0;while(h.length<64){h+=hsh(k+'|'+s);k++}return Promise.resolve(h.slice(0,64))}
-  function idn(h){var bits=parseInt(h.slice(0,4),16)|1,s='<svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><rect class="bg" width="5" height="5"/>';
-    for(var y=0;y<5;y++)for(var x=0;x<3;x++)if(bits>>(y*3+x)&1){s+='<rect class="c" x="'+x+'" y="'+y+'" width="1" height="1"/>';if(x<2)s+='<rect class="c" x="'+(4-x)+'" y="'+y+'" width="1" height="1"/>'}
+  function idn(h){var bits=parseInt(h.slice(4,8),16)|1,f=' fill="hsl('+Math.round(parseInt(h.slice(0,4),16)/65536*360)+' 62% 52%)"',s='<svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><rect class="bg" width="5" height="5"/>';
+    for(var y=0;y<5;y++)for(var x=0;x<3;x++)if(bits>>(y*3+x)&1){s+='<rect class="c" x="'+x+'" y="'+y+'" width="1" height="1"'+f+'/>';if(x<2)s+='<rect class="c" x="'+(4-x)+'" y="'+y+'" width="1" height="1"'+f+'/>'}
     return s+'</svg>'}
   var ppl=['Ana','Luis','Sofía','Diego','Mara','Iván'],B=[],sel=0,busy=false,remined=false;
   var STEPS=['Firma RSA','Verificación','Débito y crédito','Hash SHA-256','Bloque en la cadena'];
