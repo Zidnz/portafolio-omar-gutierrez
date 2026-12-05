@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QchauCoin · De la llave al bloque</title>
+<meta name="description" content="Así viaja un pago en QchauCoin: llave RSA 2048, firma, verificación, saldo, bloque SHA-256 y cadena, contado con scroll.">
+<meta property="og:title" content="QchauCoin · De la llave al bloque">
+<meta property="og:description" content="Así viaja un pago en QchauCoin, paso a paso: llave RSA, firma, verificación, saldo, bloque SHA-256 y cadena.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zidnz.github.io/portafolio-omar-gutierrez/qchaucoin/historia/">
+<meta property="og:image" content="https://zidnz.github.io/portafolio-omar-gutierrez/assets/og-qchaucoin.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zidnz.github.io/portafolio-omar-gutierrez/qchaucoin/historia/">
+<meta name="theme-color" content="#03180e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d9ac4f'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='%2303180e'%3EQC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03180e;--ink:#e6f4ec;--soft:#9cbcac;--faint:#5f8674;--line:#14402b;--mint:#2dcd84;--gold:#d9ac4f;--gold2:#f0cf86;
+--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:8px}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 90% at 75% 40%,#0d5634 0%,#073a23 38%,#03180e 75%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block}
+.vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(3,24,14,.78) 0%,rgba(3,24,14,.35) 38%,rgba(3,24,14,0) 60%),radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(2,14,8,.65) 100%)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;height:58px;display:flex;align-items:center;gap:14px;padding:0 clamp(16px,4vw,48px);background:linear-gradient(180deg,rgba(3,24,14,.85),rgba(3,24,14,0))}
+.brand{font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.brand small{font-weight:500;color:var(--soft);margin-left:10px;padding-left:10px;border-left:1px solid var(--line);font-size:13px}
+.sp{flex:1}
+.pill{font-size:13px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(230,244,236,.22);background:rgba(3,24,14,.45);backdrop-filter:blur(8px);white-space:nowrap}
+.pill:hover{border-color:var(--mint)}
+.pill.gold{background:var(--gold);border-color:var(--gold);color:#03180e}
+.prog{position:fixed;left:clamp(16px,4vw,48px);top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:10px}
+.prog a{width:8px;height:8px;border-radius:50%;background:rgba(230,244,236,.25);display:block;transition:background .3s,transform .3s}
+.prog a.on{background:var(--gold);transform:scale(1.5)}
+main{position:relative;z-index:5}
+.sc{min-height:115vh;display:flex;align-items:flex-end;padding:0 clamp(20px,9vw,140px) 16vh}
+.sc .tx{max-width:520px;opacity:.15;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.sc.on .tx{opacity:1;transform:none}
+.eb{font:600 12px/1 "Inter",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eb::before{content:"";width:26px;height:1px;background:var(--gold)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:.95;letter-spacing:-.01em}
+h1{font-size:clamp(54px,8.5vw,118px)}
+h2{font-size:clamp(46px,6.6vw,92px)}
+h1 em,h2 em{display:block;font-style:italic;color:var(--gold2)}
+.tx p{margin-top:20px;font-size:clamp(15px,1.25vw,17.5px);line-height:1.6;color:#c4dbcf;max-width:460px}
+.tx p b{color:var(--ink);font-weight:600}
+.code{display:inline-block;margin-top:16px;font:500 12.5px var(--mono);color:var(--soft);background:rgba(3,24,14,.55);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code i{font-style:normal;color:var(--mint)}
+.hero{min-height:100vh;align-items:center;padding-bottom:0}
+.hero .tx{opacity:1;transform:none}
+.hint{margin-top:42px;display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+.hint span{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.end{min-height:110vh;align-items:center;padding-bottom:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:16px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid rgba(230,244,236,.25);background:rgba(3,24,14,.5);backdrop-filter:blur(8px)}
+.btn.gold{background:linear-gradient(180deg,#f0cf86,#d9ac4f);color:#03180e;border-color:transparent;box-shadow:0 14px 30px -14px rgba(217,172,79,.7)}
+.btn:hover{transform:translateY(-1px)}
+.lim{margin-top:22px;font-size:13px;color:var(--faint);max-width:440px;line-height:1.5}
+.nogl #gl{display:none}
+@media (max-width:820px){
+  .vig{background:linear-gradient(0deg,rgba(3,24,14,.92) 0%,rgba(3,24,14,.55) 40%,rgba(3,24,14,0) 65%)}
+  .sc{padding:0 22px 9vh;min-height:110vh}
+  .hero{align-items:flex-end;padding-bottom:12vh}
+  .end{align-items:flex-end;padding-bottom:12vh}
+  .prog{display:none}
+  .brand small{display:none}
+  .bar .pill:not(.gold){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sc .tx{transition:none}.hint span{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div>
+
+<header class="bar">
+  <a class="brand" href="../">QchauCoin<small>De la llave al bloque</small></a>
+  <div class="sp"></div>
+  <a class="pill" href="../../#qchaucoin">&larr; Portafolio</a>
+  <a class="pill gold" href="../">Abrir la wallet</a>
+</header>
+
+<nav class="prog" id="prog" aria-label="Escenas"></nav>
+
+<main>
+  <section class="sc hero" id="s0" data-t="Inicio">
+    <div class="tx">
+      <div class="eb">QchauCoin · stablecoin simulada</div>
+      <h1>De la llave<em>al bloque.</em></h1>
+      <p>Así viaja un pago en la wallet de QchauCoin, paso a paso. Todo pasa en tu navegador, con criptografía real: <b>RSA 2048</b> para firmar y <b>SHA-256</b> para encadenar.</p>
+      <div class="hint"><span></span>Desliza</div>
+    </div>
+  </section>
+
+  <section class="sc" id="s1" data-t="La llave">
+    <div class="tx">
+      <div class="eb">01 · La llave</div>
+      <h2>Nace tu llave<em>en tu navegador.</em></h2>
+      <p>Al crear tu wallet se genera un par de llaves <b>RSA de 2048 bits</b> con Web Crypto. La <b>privada</b> firma y no sale de tu navegador; la <b>pública</b> viaja con cada pago para que cualquiera lo compruebe.</p>
+    </div>
+  </section>
+
+  <section class="sc" id="s2" data-t="La firma">
+    <div class="tx">
+      <div class="eb">02 · La firma</div>
+      <h2>Firmas<em>el pago.</em></h2>
+      <p>El pago dice quién envía, a quién, cuánto, el concepto y la hora. Tu llave privada lo firma: si alguien cambia un solo dato, la firma deja de corresponder.</p>
+      <span class="code">firma RSA-2048 <i id="sigTxt">…</i></span>
+    </div>
+  </section>
+
+  <section class="sc" id="s3" data-t="Verificación">
+    <div class="tx">
+      <div class="eb">03 · Verificación</div>
+      <h2>La firma<em>se comprueba.</em></h2>
+      <p>Con tu llave pública, la wallet verifica que la firma corresponde a ese pago exacto. Si no coincide, el pago se rechaza antes de tocar un solo saldo.</p>
+    </div>
+  </section>
+
+  <section class="sc" id="s4" data-t="Saldo">
+    <div class="tx">
+      <div class="eb">04 · Saldo</div>
+      <h2>El dinero<em>cambia de manos.</em></h2>
+      <p>Se revisa que te alcance y el monto pasa de tu cuenta a la otra. En el proyecto original, débito, crédito y bloque se guardan en una sola <b>transacción atómica</b> de MongoDB: o pasa todo o no pasa nada.</p>
+    </div>
+  </section>
+
+  <section class="sc" id="s5" data-t="El bloque">
+    <div class="tx">
+      <div class="eb">05 · El bloque</div>
+      <h2>Se sella<em>en un bloque.</em></h2>
+      <p>El bloque guarda el pago, su hora y el hash del bloque anterior. Todo eso pasa por <b>SHA-256</b> y sale una huella de 64 caracteres.</p>
+      <span class="code">hash <i id="hashTxt">…</i></span>
+    </div>
+  </section>
+
+  <section class="sc" id="s6" data-t="La cadena">
+    <div class="tx">
+      <div class="eb">06 · La cadena</div>
+      <h2>Y se encadena<em>con los demás.</em></h2>
+      <p>Cada bloque apunta al anterior. Si alguien altera un pago viejo, su hash cambia, deja de coincidir con el del siguiente y la cadena se rompe a la vista.</p>
+    </div>
+  </section>
+
+  <section class="sc end" id="s7" data-t="Pruébalo">
+    <div class="tx">
+      <div class="eb">Tu turno</div>
+      <h2>Pruébalo<em>tú mismo.</em></h2>
+      <p>Crea tu wallet, envía un pago firmado y altera un bloque en el Explorador para ver cómo se rompe la cadena.</p>
+      <div class="cta"><a class="btn gold" href="../">Abrir la wallet &rarr;</a><a class="btn" href="../../#qchaucoin">Ver el proyecto</a></div>
+      <p class="lim">Demo académica: sin prueba de trabajo ni red de nodos. Al recargar la wallet empieza de cero.</p>
+    </div>
+  </section>
+</main>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script>
+/* textos: progreso, escenas activas y una firma y un hash reales */
+(function(){
+  var S=[].slice.call(document.querySelectorAll(".sc")),P=document.getElementById("prog");
+  S.forEach(function(s){var a=document.createElement("a");a.href="#"+s.id;a.setAttribute("aria-label",s.dataset.t);P.appendChild(a)});
+  var dots=[].slice.call(P.children);
+  function upd(){var c=innerHeight*.55,best=0;S.forEach(function(s,i){var r=s.getBoundingClientRect();if(r.top<c)best=i;s.classList.toggle("on",r.top<innerHeight*.72&&r.bottom>innerHeight*.2)});dots.forEach(function(d,i){d.classList.toggle("on",i===best)})}
+  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+  var C=window.crypto&&crypto.subtle;if(!C)return;
+  function hex(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+  var tx=JSON.stringify({de:"Tú",para:"Ana",cantidad:150,concepto:"Tacos del viernes",hora:"2026-12-04T19:30:00Z"});
+  C.digest("SHA-256",new TextEncoder().encode("4|"+tx+"|9c41e07b"+"0".repeat(56))).then(function(h){var t=hex(h);document.getElementById("hashTxt").textContent=t.slice(0,24)+"…"+t.slice(-6);window.QHASH=t});
+  C.generateKey({name:"RSASSA-PKCS1-v1_5",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},false,["sign","verify"])
+   .then(function(k){return C.sign("RSASSA-PKCS1-v1_5",k.privateKey,new TextEncoder().encode(tx))}).then(function(s){var t=hex(s);document.getElementById("sigTxt").textContent=t.slice(0,28)+"…"});
+})();
+</script>
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "./vendor/RoomEnvironment.js";
+
+const cv=document.getElementById("gl");
+let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){document.body.classList.add("nogl")}
+if(R){
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x03180e,9,30);
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const cam=new THREE.PerspectiveCamera(38,1,.1,100);
+scene.add(new THREE.AmbientLight(0x9cf0c4,.25));
+const key=new THREE.DirectionalLight(0xffe2a8,2.4);key.position.set(4,5,6);scene.add(key);
+const rim=new THREE.PointLight(0x2dcd84,30,20);rim.position.set(-4,1,-3);scene.add(rim);
+const fill=new THREE.PointLight(0xd9ac4f,12,14);fill.position.set(2,-3,4);scene.add(fill);
+
+const GOLD=new THREE.MeshStandardMaterial({color:0xd9ac4f,metalness:1,roughness:.28});
+const MINT=new THREE.MeshStandardMaterial({color:0x2dcd84,metalness:.6,roughness:.25,emissive:0x0b5a36,emissiveIntensity:.6});
+const DARK=new THREE.MeshStandardMaterial({color:0x0a3d27,metalness:.3,roughness:.6});
+
+function tex(w,h,draw){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function sprite(w,h,draw,scale){const t=tex(w,h,draw);const m=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false});const s=new THREE.Sprite(m);s.scale.set(scale*w/h,scale,1);s.userData.redraw=d=>{draw(t.image.getContext("2d"),w,h,d);t.needsUpdate=true};return s}
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+const stage=new THREE.Group();scene.add(stage);
+
+/* moneda */
+const face=tex(512,512,(g,w,h)=>{const r=g.createRadialGradient(w*.4,h*.35,20,w/2,h/2,w/2);r.addColorStop(0,"#ffe7a8");r.addColorStop(.6,"#d9ac4f");r.addColorStop(1,"#8a6420");g.fillStyle=r;g.fillRect(0,0,w,h);
+  g.strokeStyle="rgba(90,60,10,.55)";g.lineWidth=14;g.beginPath();g.arc(w/2,h/2,w*.4,0,7);g.stroke();g.lineWidth=4;g.beginPath();g.arc(w/2,h/2,w*.33,0,7);g.stroke();
+  g.fillStyle="#6b4a12";g.font="700 170px Inter,Arial";g.textAlign="center";g.textBaseline="middle";g.fillText("QC",w/2,h/2+8);});
+face.center.set(.5,.5);face.rotation=Math.PI/2;
+const capM=new THREE.MeshStandardMaterial({map:face,metalness:.85,roughness:.32});
+const coin=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.16,96),[GOLD,capM,capM]);coin.rotation.x=Math.PI/2;
+const coinG=new THREE.Group();coinG.add(coin);stage.add(coinG);
+
+/* llaves */
+function mkKey(mat){const g=new THREE.Group();
+  const bow=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,28,72),mat);bow.position.x=-1.05;g.add(bow);
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,1.75,28),mat);shaft.rotation.z=Math.PI/2;shaft.position.x=.25;g.add(shaft);
+  [[.85,.34],[1.02,.24],[.65,.2]].forEach(([x,h])=>{const t=new THREE.Mesh(new THREE.BoxGeometry(.12,h,.12),mat);t.position.set(x,-h/2-.05,0);g.add(t)});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.09,.035,12,32),mat);ring.position.set(-.55,0,0);ring.rotation.y=Math.PI/2;g.add(ring);
+  return g}
+const priv=mkKey(GOLD),pub=mkKey(MINT);stage.add(priv,pub);
+
+/* pago */
+const cardTex=tex(1024,640,(g,w,h)=>{g.fillStyle="#062a1a";g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,"rgba(45,205,132,.16)");gr.addColorStop(1,"rgba(217,172,79,.08)");g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.strokeStyle="#1f6b47";g.lineWidth=6;g.strokeRect(10,10,w-20,h-20);
+  g.fillStyle="#9cbcac";g.font="600 34px Inter,Arial";g.fillText("PAGO",60,92);
+  g.fillStyle="#e6f4ec";g.font="700 64px Inter,Arial";g.fillText("Tú  →  Ana",60,190);
+  g.fillStyle="#f0cf86";g.font="800 110px Inter,Arial";g.fillText("150.00",60,330);g.fillStyle="#d9ac4f";g.font="700 44px Inter,Arial";g.fillText("QCC",440,330);
+  g.fillStyle="#9cbcac";g.font="500 36px Inter,Arial";g.fillText("Tacos del viernes",60,420);g.font="500 30px monospace";g.fillText("2026-12-04 19:30",60,480);
+  g.font="500 26px monospace";g.fillStyle="#5f8674";g.fillText("de qc1c7d7ee2414d566…  para qc1a4693e5679b…",60,575)});
+const card=new THREE.Group();
+const cardM=new THREE.Mesh(new THREE.BoxGeometry(2.8,1.75,.05),[DARK,DARK,DARK,DARK,new THREE.MeshStandardMaterial({map:cardTex,roughness:.55,metalness:.1}),DARK]);card.add(cardM);
+const sealTex=tex(256,256,(g,w,h)=>{g.fillStyle="#d9ac4f";g.beginPath();g.arc(w/2,h/2,w/2,0,7);g.fill();g.strokeStyle="#6b4a12";g.lineWidth=8;g.beginPath();g.arc(w/2,h/2,w*.38,0,7);g.stroke();g.fillStyle="#4a3208";g.font="800 64px Inter,Arial";g.textAlign="center";g.textBaseline="middle";g.fillText("RSA",w/2,h/2+4)});
+const sealM=new THREE.MeshStandardMaterial({map:sealTex,metalness:.7,roughness:.3,emissive:0x000000});
+const seal=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.06,48),[GOLD,sealM,sealM]);seal.rotation.x=Math.PI/2;seal.position.set(.95,-.42,.06);card.add(seal);
+const scan=new THREE.Mesh(new THREE.TorusGeometry(.45,.022,10,80),new THREE.MeshBasicMaterial({color:0x2dcd84,transparent:true}));scan.position.copy(seal.position);scan.position.z=.1;card.add(scan);
+const check=sprite(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle="#2dcd84";g.beginPath();g.arc(w/2,h/2,w/2-6,0,7);g.fill();g.strokeStyle="#03180e";g.lineWidth=22;g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(w*.28,h*.52);g.lineTo(w*.44,h*.68);g.lineTo(w*.73,h*.35);g.stroke()},.38);
+check.position.set(1.32,.2,.15);card.add(check);
+stage.add(card);
+
+/* saldos */
+const small=new THREE.CylinderGeometry(.3,.3,.07,48);
+const stackL=[],stackR=[];
+for(let i=0;i<14;i++){const m=new THREE.Mesh(small,[GOLD,capM,capM]);stage.add(m);stackL.push(m)}
+const fly=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(small,[GOLD,capM,capM]);stage.add(m);fly.push(m)}
+function lab(name){return sprite(512,160,(g,w,h,d)=>{g.clearRect(0,0,w,h);g.fillStyle="rgba(3,24,14,.75)";g.beginPath();g.roundRect(4,4,w-8,h-8,36);g.fill();g.strokeStyle="#1f6b47";g.lineWidth=3;g.stroke();
+  g.fillStyle="#9cbcac";g.font="600 34px Inter,Arial";g.fillText(name,32,62);g.fillStyle="#f0cf86";g.font="800 50px Inter,Arial";g.fillText((d==null?0:d).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+" QCC",32,122)},.42)}
+const labL=lab("Tú"),labR=lab("Ana");stage.add(labL,labR);labL.userData.redraw(1000);labR.userData.redraw(0);let lastBal=-1;
+
+/* bloques */
+const boxG=new THREE.BoxGeometry(1.5,1.5,1.5),edgeG=new THREE.EdgesGeometry(boxG);
+function mkBlock(c){const g=new THREE.Group();
+  g.add(new THREE.Mesh(boxG,new THREE.MeshPhysicalMaterial({color:0x0d5634,metalness:.1,roughness:.08,transparent:true,opacity:.28,clearcoat:1,depthWrite:false})));
+  g.add(new THREE.LineSegments(edgeG,new THREE.LineBasicMaterial({color:c,transparent:true})));
+  const core=new THREE.Mesh(new THREE.BoxGeometry(.46,.46,.46),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35,metalness:.6,roughness:.3}));g.add(core);g.userData.core=core;return g}
+const newBlock=mkBlock(0xd9ac4f);newBlock.userData.core.visible=false;stage.add(newBlock);
+const chain=[],links=[];
+const hues=[0x2dcd84,0x5fb7e0,0xc08be8,0xe08a5f,0x6fd06a];
+for(let i=0;i<5;i++){const b=mkBlock(hues[i]);stage.add(b);chain.push(b)}
+for(let i=0;i<5;i++){const l=new THREE.Group();const a=new THREE.Mesh(new THREE.TorusGeometry(.2,.055,14,40),GOLD);a.scale.set(1.4,1,1);a.position.x=-.17;const b=a.clone();b.position.x=.17;b.rotation.x=Math.PI/2;l.add(a,b);stage.add(l);links.push(l)}
+const hashLab=sprite(1024,120,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle="rgba(3,24,14,.72)";g.beginPath();g.roundRect(4,4,w-8,h-8,30);g.fill();g.fillStyle="#d9ac4f";g.beginPath();g.arc(52,h/2,14,0,7);g.fill();
+  g.fillStyle="#e6f4ec";g.font="500 40px monospace";g.textBaseline="middle";const t=window.QHASH||"3f9a6c0e21d4b87f5e09a1c3d6b2e48f";g.fillText("hash "+t.slice(0,16)+"…"+t.slice(-6),84,h/2+2)},.34);
+stage.add(hashLab);setTimeout(()=>hashLab.userData.redraw(),900);
+
+/* polvo */
+const N=700,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*26;pos[i*3+1]=(Math.random()-.5)*14;pos[i*3+2]=(Math.random()-.5)*16-3}
+const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+const dot=tex(64,64,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,"rgba(255,231,168,1)");r.addColorStop(1,"rgba(255,231,168,0)");g.fillStyle=r;g.fillRect(0,0,w,h)});
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,map:dot,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending,color:0xf0cf86}));scene.add(dust);
+
+/* cámara por escena */
+const CAM=[[V(0,0,6.4),V(0,0,0)],[V(.4,.3,6.2),V(0,0,0)],[V(0,.2,5.4),V(0,0,0)],[V(-.3,.15,5.6),V(.2,-.15,0)],[V(0,1.6,7.4),V(0,-.3,0)],[V(1.4,1,6.2),V(0,.1,0)],[V(-1.6,3,12.5),V(-3.4,-.7,0)],[V(-3.2,3.6,15.5),V(-6.6,-.9,0)]];
+const secs=[...document.querySelectorAll(".sc")];
+let F=0,FT=0,wide=true;
+function target(){const y=scrollY+innerHeight*.5,c=secs.map(s=>s.offsetTop+s.offsetHeight*.5);if(y<=c[0])return 0;for(let i=0;i<c.length-1;i++)if(y<c[i+1])return i+(y-c[i])/(c[i+1]-c[i]);return c.length-1}
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wide=w>820}
+addEventListener("resize",size);size();
+
+const tmp=V(0,0,0),tq=V(0,0,0);
+function place(o,s){o.visible=s>.002;o.scale.setScalar(Math.max(s,.0001))}
+function frame(time){
+  const t=time/1000;FT=target();F+=(FT-F)*(RM?1:.085);const f=F;
+  /* escenario a la derecha en escritorio, arriba en celular */
+  stage.position.set(wide?1.75:0,wide?0:1.15,0);
+  const i=Math.min(6,Math.floor(f)),u=ss(0,1,f-i),A=CAM[i],B=CAM[Math.min(7,i+1)];
+  tmp.lerpVectors(A[0],B[0],u);tq.lerpVectors(A[1],B[1],u);
+  const k=wide?1:1.45,ox=wide?.15:0;cam.position.set(tmp.x+ox,tmp.y*k+stage.position.y,tmp.z*k);
+  cam.lookAt(tq.x+ox,tq.y+stage.position.y,tq.z);
+  const idle=RM?0:t;
+
+  /* 0 moneda */
+  const cOut=ss(.25,.95,f);place(coinG,1.25*(1-cOut));coinG.position.set(0,cOut*1.4,-cOut*2);coinG.rotation.set(Math.sin(idle*.4)*.12+cOut*.8,Math.sin(idle*.5)*.45+cOut*Math.PI,0);
+
+  /* 1-3 llaves */
+  const kin=ss(.35,1,f),kout=ss(2.55,3.05,f);place(priv,.9*kin*(1-kout));
+  const stamp=ss(1.35,1.85,f),press=Math.sin(Math.PI*ss(1.7,2.05,f));
+  priv.position.set(lerp(-1.05,.1,stamp),lerp(.2,.25,stamp),lerp(0,.55+.25*(1-press),stamp));
+  priv.rotation.set(lerp(.3,1.1,stamp),lerp(idle*.4,0,stamp)+(1-kin)*2,lerp(Math.sin(idle*.6)*.15,-.5,stamp));
+  if(kout>0)priv.position.x-=kout*3;
+  const pin=ss(.5,.95,f),pout=ss(3.35,3.85,f);place(pub,.9*pin*(1-pout));
+  const back=ss(1.3,1.7,f)*(1-ss(2.2,2.7,f)),scanP=ss(2.2,2.75,f);
+  pub.position.set(lerp(1.15,2.2,back)+lerp(0,-.15,scanP),lerp(-.15,-.4,back)+lerp(0,.55,scanP),lerp(-.2,-1.6,back)+lerp(0,.75,scanP));
+  pub.rotation.set(lerp(-.3,.9,scanP),lerp(-idle*.4+Math.PI,Math.PI*.15,scanP)+(1-pin)*2,lerp(-Math.sin(idle*.6)*.15,.35,scanP));
+
+  /* tarjeta del pago */
+  const cin=ss(1.15,1.65,f),cup=ss(3.35,3.85,f),cinto=ss(4.4,4.9,f);
+  place(card,lerp(lerp(.8,.36,cup),.2,cinto)*cin);
+  card.position.set(lerp(lerp(0,0,cup),0,cinto),lerp(lerp(-.15,1.45,cup),0,cinto)+(1-cin)*-1.5,lerp(lerp(0,-1.2,cup),0,cinto));
+  card.rotation.set(lerp(-.12,0,cup)+(1-cin)*.6,lerp(lerp(-.25,0,cup),Math.PI*.25,cinto)+Math.sin(idle*.5)*.04*(1-cinto),0);
+  const sl=ss(1.82,1.98,f);seal.visible=sl>.01;seal.scale.setScalar(Math.max(sl,.001)*(1+.25*Math.sin(Math.PI*sl)));
+  const ok=ss(2.6,2.9,f);sealM.emissive.setRGB(.05*ok,.45*ok,.25*ok);
+  const sv=ss(2.25,2.4,f)*(1-ss(2.85,3.0,f));scan.visible=sv>.01;scan.material.opacity=sv;scan.scale.setScalar(.6+.6*((idle*1.4)%1));
+  const ck=ss(2.8,3.0,f);check.visible=ck>.01;check.material.opacity=ck;check.scale.setScalar(.38*ck);
+
+  /* 4 saldos */
+  const sin_=ss(3.25,3.55,f),sout=ss(4.4,4.75,f),sv2=sin_*(1-sout),moved=ss(3.5,3.97,f);
+  const xL=-1.35,xR=1.35,y0=-1.05;
+  stackL.forEach((m,j)=>{const keep=14-Math.round(0);place(m,sv2);m.position.set(xL,y0+j*.075,0);m.rotation.set(0,j*.3,0)});
+  fly.forEach((m,j)=>{const a=ss(3.5+j*.07,3.75+j*.07,f);place(m,sv2);const sy=y0+(14+j)*.075;const ey=y0+j*.075;
+    m.position.set(lerp(xL,xR,a),lerp(sy,ey,a)+Math.sin(Math.PI*a)*1.1,Math.sin(Math.PI*a)*.6);m.rotation.set(Math.PI*2*a*.5,j*.4+a*3,Math.sin(Math.PI*a)*.6)});
+  place(labL,sv2);place(labR,sv2);labL.scale.set(.42*512/160*sv2,.42*sv2,1);labR.scale.copy(labL.scale);
+  labL.position.set(xL,-1.62,0);labR.position.set(xR,-1.62,0);
+  const bal=Math.round(150*moved*100)/100;if(bal!==lastBal){lastBal=bal;labL.userData.redraw(1000-bal);labR.userData.redraw(bal)}
+
+  /* 5 bloque */
+  const bin=ss(4.35,4.8,f);place(newBlock,bin);newBlock.position.set(0,0,0);newBlock.rotation.set(.35*(1-ss(5.6,6.3,f)),Math.PI*.25*(1-ss(5.6,6.3,f))+(1-bin)*1.5+Math.sin(idle*.35)*.05,0);
+  newBlock.children[1].material.opacity=.55+.45*ss(4.8,4.95,f);
+  const hl=ss(4.75,4.95,f)*(1-ss(5.55,5.85,f));hashLab.visible=hl>.01;hashLab.scale.set(.34*1024/120*Math.max(hl,.001),.34*Math.max(hl,.001),1);hashLab.position.set(0,1.3,0);hashLab.material.opacity=hl;
+
+  /* 6 cadena */
+  chain.forEach((b,j)=>{const a=ss(5.2+j*.1,5.55+j*.1,f);place(b,a);b.position.set(-(j+1)*2.3,-(1-a)*1.5,0);b.rotation.set(0,Math.sin(idle*.3+j)*.06,0)});
+  links.forEach((l,j)=>{const a=ss(5.35+j*.1,5.6+j*.1,f);place(l,a);l.position.set(-(j+.5)*2.3,0,0)});
+
+  dust.rotation.y=idle*.01+f*.04;dust.position.y=Math.sin(idle*.2)*.15;
+  R.render(scene,cam);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

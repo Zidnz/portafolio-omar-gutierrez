@@ -12,7 +12,7 @@ function onView(node,start,stop){if(!('IntersectionObserver'in window)){start();
 var fmt=function(n){return Math.round(n).toLocaleString('es-MX')};
 
 /* ================= CONTENIDO ================= */
-var APPL={fraude:['Abrir la mesa antifraude ↗'],qchaucoin:['Abrir la wallet simulada ↗'],observatorio:['Abrir el Observatorio ↗','Probar RedCare ↗'],milpin:['Abrir la demo de MILPÍN ↗']};
+var APPL={fraude:['Abrir la mesa antifraude ↗'],qchaucoin:['Abrir la wallet simulada ↗','Ver cómo viaja un pago ↗'],observatorio:['Abrir el Observatorio ↗','Probar RedCare ↗'],milpin:['Abrir la demo de MILPÍN ↗']};
 var P=[
 {id:'fraude',n:'01',c:K.alert,cs:'rgba(196,86,107,.13)',kick:'Banca digital · 2026',title:'Detección de fraude en transacciones',
  sub:'El proyecto parte de 590,540 transacciones reales en un lakehouse con Spark, Kafka y PostgreSQL.',
@@ -73,7 +73,7 @@ var P=[
 
 {id:'qchaucoin',n:'04',c:K.amber,cs:'rgba(176,125,34,.15)',kick:'Fintech · 2025',title:'QchauCoin, una stablecoin simulada',
  sub:'Una moneda estable mexicana de laboratorio: blockchain propia, monedero web y tres análisis cuantitativos de su estabilidad.',
- chips:['Proyecto académico','Node.js + Express','MongoDB','RSA 2048 + JWT','Keras','R'],cover:'q-sim-cover',app:'qchaucoin/',
+ chips:['Proyecto académico','Node.js + Express','MongoDB','RSA 2048 + JWT','Keras','R'],cover:'q-sim-cover',app:['qchaucoin/','qchaucoin/historia/'],
  tldr:['Una moneda estable solo sirve si es segura y si vuelve a su precio objetivo después de un susto. ¿Cómo se construye eso y de qué depende?',
        'Programamos la cadena de bloques, las firmas y el monedero, y estudiamos la estabilidad con estadística multivariada, una red neuronal y una ecuación diferencial.',
        'Un sistema completo de punta a punta, del registro del usuario al bloque minado, más un modelo que muestra cuánto tarda el precio en recuperarse.'],
