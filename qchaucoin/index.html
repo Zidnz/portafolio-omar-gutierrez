@@ -39,7 +39,7 @@
 .status.off::before{background:var(--mute)}
 .back{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:9px;border:1px solid var(--line);white-space:nowrap}
 .back:hover{background:var(--brandbg)}
-@media (max-width:600px){.sub{display:none}.back span{display:none}}
+@media (max-width:600px){.sub{display:none}.back span{display:none}.hist{display:none}}
 
 body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1}
 body::before{inset:0;background:radial-gradient(520px 420px at 0% 0%,rgba(45,205,132,.30),transparent 70%),radial-gradient(560px 460px at 100% 100%,rgba(45,205,132,.22),transparent 70%),#03180e}
@@ -212,6 +212,7 @@ input{font:inherit;color:inherit}
   <span class="name">QchauCoin</span><span class="sub">Wallet · versión demo</span>
   <div class="sp"></div>
   <span class="status hidden" id="netPill"><span id="netTxt">Cadena válida</span></span>
+  <a class="back hist" href="historia/">Cómo viaja un pago</a>
   <a class="back" href="../#qchaucoin">&larr;<span> Portafolio</span></a>
 </div></header>
 
