@@ -477,33 +477,85 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go],
 /* ================= SIM 4: QCHAUCOIN ================= */
 (function(){
   var m=sims.qchau;
-  m.innerHTML='<div class="chain" id="qc-chain" aria-live="polite"></div>'+
-    '<div class="seg" style="margin:4px 0 4px"><button type="button" id="qc-add" aria-pressed="true">+ Enviar transacción</button><button type="button" id="qc-bad" aria-pressed="false">Alterar el bloque 1</button><button type="button" id="qc-fix" aria-pressed="false">Restaurar</button></div>'+
-    '<p class="note" id="qc-msg" style="margin-bottom:18px"></p>'+
+  m.innerHTML='<div class="qv"><div class="qv-steps" id="qv-steps" aria-label="Pasos de cada pago">'+['Firma RSA','Verificación','Débito y crédito','Hash SHA-256','Bloque en la cadena'].map(function(s){return'<span>'+s+'</span>'}).join('')+'</div>'+
+    '<div class="qv-chain" id="qc-chain" aria-live="polite"></div>'+
+    '<div class="seg qv-ctl"><button type="button" id="qc-add" aria-pressed="true">+ Enviar transacción</button><button type="button" id="qc-bad" aria-pressed="false">Alterar un bloque viejo</button><button type="button" id="qc-remine" aria-pressed="false">Recalcular los hashes</button><button type="button" id="qc-fix" aria-pressed="false">Restaurar</button></div>'+
+    '<p class="note" id="qc-msg"></p><div class="qv-in" id="qv-in"></div></div>'+
     '<div class="sim-grid"><div><canvas id="qs" height="230" aria-label="Precio simulado de QchauCoin durante 180 días"></canvas>'+
     '<div class="legend"><span><i style="background:'+K.amber+'"></i>Precio con pánico</span><span><i style="background:'+K.lav+'"></i>Precio sin pánico</span><span>Línea punteada: precio objetivo R = 1</span></div></div>'+
     '<div><div class="ctl"><label for="qs-a">Fuerza del respaldo (α) <output id="qs-a-o"></output><input id="qs-a" type="range" min="0.02" max="0.5" step="0.01" value="0.18"></label>'+
     '<label for="qs-s">Caída por pánico en el día 60 <output id="qs-s-o"></output><input id="qs-s" type="range" min="0" max="40" step="1" value="20"></label></div>'+
     '<div class="read"><div><b id="qs-min" class="num">0</b><small>precio mínimo</small></div><div><b id="qs-rec" class="num">0</b><small>días para recuperarse</small></div><div><b id="qs-end" class="num">0</b><small>precio al día 180</small></div></div>'+
     '<p class="note">β = 0.55 y γ = 0.75, como en el script del proyecto. Recuperación: días hasta quedar a menos de 0.01 de la trayectoria sin pánico.</p></div></div>';
-  /* cadena */
+  /* cadena visual: huellas de pixel art de cada hash SHA-256 */
   function hsh(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<s.length;i++){var ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
     h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
-    return((h2>>>0).toString(16)+(h1>>>0).toString(16)).padStart(16,'0').slice(0,10)}
-  var ppl=['Ana','Luis','Sofía','Diego','Mara','Iván'],B=[],tam=false;
-  function mk(tx){var prev=B.length?B[B.length-1].h:'0';var b={i:B.length,tx:tx,p:prev};b.h=hsh(b.i+tx+prev);B.push(b)}
-  function rnd(){var a=ppl[Math.floor(Math.random()*6)],b;do{b=ppl[Math.floor(Math.random()*6)]}while(b===a);return a+' → '+b+': '+(5+Math.floor(Math.random()*95))+' QC'}
-  function draw(){var c=$('qc-chain');c.innerHTML='';var broken=false;
-    B.forEach(function(b,i){var tx=(tam&&i===1)?b.tx.replace(/\d+ QC/,'9,999 QC'):b.tx,h=hsh(b.i+tx+b.p);if(i>0&&tam&&i>=1&&(i>1||h!==b.h))broken=true;
-      var bad=tam&&i>=2,d=el('div','blk'+(bad?' bad':''),'<b>Bloque '+b.i+'</b><div class="tx">'+(i?tx:'Génesis')+'</div><code>anterior: '+b.p+'</code><code>hash: '+(tam&&i===1?h:b.h)+'</code>');
-      if(tam&&i===1)d.style.borderColor=K.amber;c.appendChild(d)});
-    $('qc-msg').textContent=tam?'Cambiaste el monto del bloque 1, así que su hash cambió. El bloque 2 guarda el hash viejo como «anterior»: ya no coincide y toda la cadena posterior queda inválida. Por eso no se puede reescribir el pasado sin que se note.'
-      :'Cada bloque guarda el hash del anterior. Hash abreviado para la demostración; el proyecto usa SHA-256.';
-    c.scrollLeft=tam?0:c.scrollWidth}
-  $('qc-add').onclick=function(){if(B.length>=9)B.splice(1,B.length-1);tam=false;mk(rnd());draw()};
-  $('qc-bad').onclick=function(){if(B.length<3){mk(rnd());mk(rnd())}tam=true;draw()};
-  $('qc-fix').onclick=function(){tam=false;draw()};
-  mk('');mk('Ana → Luis: 25 QC');mk('Luis → Sofía: 10 QC');mk('Sofía → Diego: 40 QC');draw();
+    return((h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0'))}
+  var SUB=window.crypto&&crypto.subtle&&window.TextEncoder;
+  function sha(s){if(SUB)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});
+    var h='',k=0;while(h.length<64){h+=hsh(k+'|'+s);k++}return Promise.resolve(h.slice(0,64))}
+  function idn(h){var bits=parseInt(h.slice(4,8),16)|1,f=' fill="hsl('+Math.round(parseInt(h.slice(0,4),16)/65536*360)+' 62% 52%)"',s='<svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><rect class="bg" width="5" height="5"/>';
+    for(var y=0;y<5;y++)for(var x=0;x<3;x++)if(bits>>(y*3+x)&1){s+='<rect class="c" x="'+x+'" y="'+y+'" width="1" height="1"'+f+'/>';if(x<2)s+='<rect class="c" x="'+(4-x)+'" y="'+y+'" width="1" height="1"'+f+'/>'}
+    return s+'</svg>'}
+  var ppl=['Ana','Luis','Sofía','Diego','Mara','Iván'],B=[],sel=0,busy=false,remined=false;
+  var STEPS=['Firma RSA','Verificación','Débito y crédito','Hash SHA-256','Bloque en la cadena'];
+  function hora(i){var m=600+i*7;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+  function pay(b){return b.i+'|'+b.ts+'|'+(b.i?b.from+'>'+b.to+':'+b.amt:'genesis')+'|'+b.p}
+  function mk(from,to,amt){var prev=B.length?B[B.length-1].h:'0'.repeat(64),b={i:B.length,ts:hora(B.length),from:from,to:to,amt:amt,amt0:amt,p:prev};B.push(b);
+    return Promise.all([sha(pay(b)),sha('firma|'+b.i+'|'+from+'|'+to+'|'+amt)]).then(function(r){b.h=b.h0=r[0];b.p0=b.p;b.sig=r[1].slice(0,24);return b})}
+  function rnd(){var a=ppl[Math.floor(Math.random()*6)],b;do{b=ppl[Math.floor(Math.random()*6)]}while(b===a);return[a,b,5+Math.floor(Math.random()*95)]}
+  function brk(){for(var i=1;i<B.length;i++)if(B[i].p!==B[i-1].h)return i;return 0}
+  function tam(){for(var i=1;i<B.length;i++)if(B[i].amt!==B[i].amt0)return i;return 0}
+  function wait(ms){return new Promise(function(r){setTimeout(r,RM?0:ms)})}
+  function steps(k){[].forEach.call($('qv-steps').children,function(s,j){s.className=j<k?'done':j===k?'on':''})}
+  function draw(mine){var c=$('qc-chain'),f=brk(),t=tam();c.innerHTML='';
+    B.forEach(function(b,i){
+      if(i){var ok=b.p===B[i-1].h,l=el('div','qlink'+(ok?'':' broken'),'<svg viewBox="0 0 44 24" aria-hidden="true"><rect class="a" x="3" y="6" width="22" height="12" rx="6"/><rect class="b" x="19" y="6" width="22" height="12" rx="6"/></svg><b>≠</b>');
+        l.setAttribute('role','img');l.setAttribute('aria-label',ok?'Enlace válido':'Enlace roto');c.appendChild(l)}
+      var bad=f&&i>=f,d=el('button','qb'+(bad?' bad':'')+(t&&i===t?' tam':'')+(i===sel?' sel':'')+(i===mine?' mining':''),
+        '<span class="qb-top"><b>Bloque '+b.i+'</b><small>'+b.ts+'</small></span>'+
+        '<span class="qb-tx">'+(i?b.from+' → '+b.to+'<strong class="num">'+b.amt.toLocaleString('es-MX')+' QC</strong>':'Génesis')+'</span>'+
+        (bad?'<span class="qb-flag">'+(i===f?'enlace roto':'cadena inválida')+'</span>':t&&i===t?'<span class="qb-flag">firma inválida</span>':'')+
+        '<span class="qb-foot"><span class="qid"><small>anterior</small>'+idn(b.p)+'<code>'+b.p.slice(0,6)+'</code></span>'+
+        '<span class="qid"><small>hash</small>'+idn(b.h)+'<code>'+b.h.slice(0,6)+'</code></span></span>');
+      d.type='button';d.dataset.i=i;d.setAttribute('aria-pressed',i===sel);d.setAttribute('aria-label','Ver el bloque '+i+' por dentro');
+      if(bad)d.style.animationDelay=(RM?0:(i-f)*.12)+'s';
+      if(i===mine)[].forEach.call(d.querySelectorAll('.qid:last-child rect.c'),function(r){r.style.animationDelay=(Math.random()*.4).toFixed(2)+'s'});
+      c.appendChild(d)});
+    $('qc-remine').disabled=!f||busy;$('qc-fix').disabled=!t||busy;$('qc-add').disabled=busy;$('qc-bad').disabled=busy;
+    $('qc-msg').textContent=f?'Cambiaste el monto de un bloque viejo, así que su hash cambió. El bloque siguiente todavía guarda el hash viejo como «anterior»: las huellas ya no coinciden, el eslabón se rompe y todo lo que sigue queda inválido.'
+      :t&&remined?'Recalculaste los hashes y la cadena volvió a enlazarse. Como QchauCoin no tiene prueba de trabajo ni otros nodos, eso es instantáneo. Lo que no se puede rehacer es la firma RSA: quien envió el pago nunca firmó ese monto.'
+      :'Cada bloque guarda el hash del anterior. El dibujo de pixeles es una huella del hash: si la huella «hash» de un bloque es igual a la huella «anterior» del siguiente, el eslabón es válido. Toca un bloque para verlo por dentro.';
+    insp()}
+  function mark(h,h0){if(h===h0)return h;var s='';for(var k=0;k<h.length;k++)s+=h[k]!==h0[k]?'<mark>'+h[k]+'</mark>':h[k];return s}
+  function insp(){var b=B[sel],box=$('qv-in');if(!b){box.innerHTML='';return}
+    var sigOk=b.amt===b.amt0;
+    box.innerHTML='<p class="kick">Bloque '+b.i+' por dentro</p><dl>'+
+      '<dt>indice</dt><dd class="num">'+b.i+'</dd><dt>fecha</dt><dd>'+b.ts+'</dd>'+
+      (b.i?'<dt>remitente</dt><dd>'+b.from+'</dd><dt>destinatario</dt><dd>'+b.to+'</dd>'+
+        '<dt>monto</dt><dd><span class="qv-amt"><button type="button" data-d="-5" aria-label="Bajar el monto"'+(busy?' disabled':'')+'>−</button><b class="num">'+b.amt.toLocaleString('es-MX')+' QC</b><button type="button" data-d="5" aria-label="Subir el monto"'+(busy?' disabled':'')+'>+</button></span></dd>'+
+        '<dt>firma</dt><dd><code>'+b.sig+'…</code> <span class="'+(sigOk?'ok':'ko')+'">'+(sigOk?'firma válida ✓':'la firma no corresponde al monto ✗')+'</span></dd>'
+        :'<dt>transacción</dt><dd>El bloque génesis no tiene transacción ni bloque anterior.</dd>')+
+      '<dt>hashAnterior</dt><dd class="qv-h">'+idn(b.p)+'<code>'+(b.i?mark(b.p,b.p0):b.p)+'</code></dd>'+
+      '<dt>hashActual</dt><dd class="qv-h">'+idn(b.h)+'<code>'+mark(b.h,b.h0)+'</code></dd></dl>'+
+      '<p class="note">hashActual = SHA-256(indice + fecha + transacción + hashAnterior). '+(b.i?'Usa − y + para alterar este bloque; los caracteres resaltados son los que cambiaron.':'')+'</p>'}
+  function retouch(i,amt){var b=B[i];b.amt=amt;return sha(pay(b)).then(function(h){b.h=h;remined=false})}
+  $('qc-chain').addEventListener('click',function(e){var d=e.target.closest('.qb');if(!d)return;sel=+d.dataset.i;draw()});
+  $('qv-in').addEventListener('click',function(e){var d=e.target.closest('button[data-d]');if(!d||busy||!sel)return;
+    retouch(sel,Math.max(1,B[sel].amt+ +d.dataset.d)).then(function(){draw()})});
+  $('qc-add').onclick=function(){if(busy)return;busy=true;
+    var go=B.length>=9?(B=B.slice(0,1),Promise.resolve()):Promise.resolve(),r=rnd(),i;
+    go.then(function(){return mk(r[0],r[1],r[2])}).then(function(b){i=b.i;sel=i;remined=false;draw(i);$('qc-chain').scrollLeft=$('qc-chain').scrollWidth;
+      var k=0;return(function nx(){steps(k);if(k>=STEPS.length)return Promise.resolve();k++;return wait(260).then(nx)})()})
+     .then(function(){busy=false;draw();$('qc-chain').scrollLeft=$('qc-chain').scrollWidth})};
+  $('qc-bad').onclick=function(){if(busy)return;var p=B.length<3?mk.apply(null,rnd()).then(function(){return mk.apply(null,rnd())}):Promise.resolve();
+    p.then(function(){sel=1;return retouch(1,9999)}).then(function(){steps(-1);draw();$('qc-chain').scrollLeft=0})};
+  $('qc-remine').onclick=function(){var f=brk();if(!f||busy)return;busy=true;
+    (function nx(j){if(j>=B.length)return Promise.resolve();B[j].p=B[j-1].h;return sha(pay(B[j])).then(function(h){B[j].h=h;draw(j);return wait(320)}).then(function(){return nx(j+1)})})(f)
+     .then(function(){busy=false;remined=true;draw()})};
+  $('qc-fix').onclick=function(){if(busy)return;B.forEach(function(b){b.amt=b.amt0;b.p=b.p0;b.h=b.h0});remined=false;steps(STEPS.length);draw()};
+  mk(0,0,0).then(function(){return mk('Ana','Luis',25)}).then(function(){return mk('Luis','Sofía',10)}).then(function(){return mk('Sofía','Diego',40)})
+    .then(function(){sel=1;steps(STEPS.length);draw()});
   /* precio */
   var cv=$('qs'),Bt=.55,G=.75,R=1,D=180;
   function sim(a,sh){var p=1,s=[];for(var t=0;t<=D;t++){if(t===60)p*=(1-sh);s.push(p);p+=a*(R-p)+Bt*(.02*Math.sin(t/6)+.01)-G*(.004+.002*Math.sin(t/12))}return s}
