@@ -186,7 +186,7 @@ h1 em,h2 em{display:block;font-style:italic;color:var(--gold2)}
 /* escenas: cada sección tiene su imagen. Si una transición tiene clip (secuencia de cuadros), el scroll recorre
    sus cuadros en un canvas; si no, la imagen saliente se acerca y se desvanece mientras entra la siguiente. */
 (function(){
-  var CLIPS={0:{dir:"seq/t1/",n:94}};/* transición i = de la escena i a la i+1 */
+  var CLIPS={0:{dir:"seq/t1/",n:94},1:{dir:"seq/t2/",n:56},2:{dir:"seq/t3/",n:33}};/* transición i = de la escena i a la i+1 */
   var stage=document.getElementById("stage"),imgs=[].slice.call(stage.querySelectorAll("img")),secs=[].slice.call(document.querySelectorAll(".sc"));
   var MAP=[0,1,2,3,4,5,6,6];
   var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,F=0;
@@ -209,7 +209,11 @@ h1 em,h2 em{display:block;font-style:italic;color:var(--gold2)}
     var clip=CLIPS[i];
     if(clip&&u>.001&&u<.999){
       var im=near(clip,Math.round(ss(.1,.9,u)*(clip.n-1)));
-      if(im){draw(im);cv.style.visibility="visible";imgs.forEach(function(x){x.style.visibility="hidden"});requestAnimationFrame(frame);return}
+      if(im){draw(im);cv.style.visibility="visible";
+        /* si el clip anterior termina en un cuadro distinto, fundido corto al empezar */
+        var fade=CLIPS[i-1]?ss(0,.14,u):1;cv.style.opacity=fade;
+        imgs.forEach(function(x,k){if(k===i&&fade<1){x.style.visibility="visible";x.style.opacity=1;x.style.filter="none";x.style.transform="scale(1.02)"}else x.style.visibility="hidden"});
+        requestAnimationFrame(frame);return}
     }
     cv.style.visibility="hidden";last=null;
     var a=MAP[Math.min(i,7)],b=MAP[Math.min(i+1,7)],x=clip?(u>=.5?1:0):ss(.35,.75,u);
