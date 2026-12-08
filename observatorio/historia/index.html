@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatorio del Cuidado · La red de Marisol</title>
+<meta name="description" content="La red de cuidado de un hogar contada con scroll: quién cuida a quién, cuánto pesa una sola persona y cómo entra un relevo de RedCare.">
+<meta property="og:title" content="La red de Marisol · Observatorio del Cuidado">
+<meta property="og:description" content="Personas como nodos, horas de cuidado como hilos: qué pasa cuando todo depende de una sola persona y cómo entra un relevo de RedCare.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zidnz.github.io/portafolio-omar-gutierrez/observatorio/historia/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zidnz.github.io/portafolio-omar-gutierrez/observatorio/historia/">
+<meta name="theme-color" content="#3a2b86">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23252a3b'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23aa95d1'/%3E%3Ccircle cx='8' cy='10' r='2.6' fill='%23e3b25a'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e3b25a'/%3E%3Ccircle cx='22' cy='24' r='2.6' fill='%237dd1c1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#ffffff;--soft:#ddd6f5;--faint:#b3a8db;--line:rgba(205,190,255,.28);--lav:#cdbdf0;--mint:#7ee0d0;--amber:#f2c46b;--coral:#ff8fa8;
+--grad:linear-gradient(95deg,#e4dcff 0%,#c9b8ff 40%,#8fe6d6 100%);--card:rgba(44,28,104,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#3a2b86;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--mint);outline-offset:3px;border-radius:8px}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(70% 60% at 88% 8%,rgba(255,143,190,.32),transparent 60%),radial-gradient(80% 70% at 15% 95%,rgba(126,224,208,.16),transparent 60%),linear-gradient(115deg,#33287e 0%,#4a3a9e 38%,#5f47b6 68%,#7a58c6 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block}
+.vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(38,28,96,.62) 0%,rgba(38,28,96,.25) 36%,rgba(38,28,96,0) 56%)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;height:62px;display:flex;align-items:center;gap:12px;padding:0 clamp(16px,4vw,48px);background:linear-gradient(180deg,rgba(45,33,110,.85),rgba(45,33,110,0))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.brand img{width:36px;height:36px}
+.brand small{font-weight:500;color:var(--soft);margin-left:4px;padding-left:12px;border-left:1px solid var(--line);font-size:13px}
+.sp{flex:1}
+.pill{font-size:13px;font-weight:700;text-decoration:none;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(44,28,104,.45);backdrop-filter:blur(8px);white-space:nowrap}
+.pill:hover{border-color:var(--mint)}
+.pill.mint{background:var(--mint);border-color:var(--mint);color:#2b1f6e}
+.prog{position:fixed;left:clamp(14px,3vw,40px);top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:10px}
+.prog a{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28);display:block;transition:background .3s,transform .3s}
+.prog a.on{background:var(--mint);transform:scale(1.5)}
+main{position:relative;z-index:5}
+.sc{min-height:115vh;display:flex;align-items:center;padding:0 clamp(20px,8vw,128px)}
+.sc .tx{max-width:560px;opacity:.12;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.sc.on .tx{opacity:1;transform:none}
+.stk{display:block;height:clamp(130px,17vh,180px);width:auto;margin:0 0 14px -6px;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 16px 22px rgba(20,10,60,.35))}
+.eb{font:800 12.5px/1 "Inter",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin-bottom:16px}
+h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.035em}
+h1{font-size:clamp(50px,6.8vw,96px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+h2{font-size:clamp(40px,4.9vw,70px)}
+h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{display:block;margin-top:10px;font-size:clamp(19px,1.8vw,24px);font-weight:700;color:#fff}
+.tx p{margin-top:16px;font-size:clamp(15px,1.2vw,17px);line-height:1.62;color:var(--soft);max-width:500px}
+.tx p b{color:#fff;font-weight:700}
+.tag{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--faint)}
+.nums{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px 12px;min-width:132px;backdrop-filter:blur(10px)}
+.nums b{display:block;font:800 30px/1.05 "Inter",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+.nums span{display:block;margin-top:4px;font-size:12.5px;color:var(--soft)}
+.nums .c b{color:var(--coral)}.nums .m b{color:var(--mint)}.nums .l b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:12px;background:var(--card);border:1px solid rgba(126,224,208,.45);color:#d8f6f0}
+.hero{min-height:100vh;position:relative}
+.hero .tx{opacity:1;transform:none;max-width:640px}
+.hero-ilu{position:absolute;right:clamp(20px,6vw,110px);top:50%;transform:translateY(-46%);height:min(70vh,640px);width:auto;z-index:4;filter:drop-shadow(0 30px 40px rgba(20,10,60,.4));pointer-events:none}
+.hint{margin-top:40px;display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--soft);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.hint span{width:1px;height:42px;background:linear-gradient(var(--mint),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.end{min-height:112vh}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;max-width:560px}
+.btn{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;text-decoration:none;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px)}
+.btn small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.btn b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.btn span{font-size:12.5px;color:var(--faint)}
+.btn:hover{border-color:var(--mint);transform:translateY(-1px)}
+.btn.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;font-weight:700;font-size:14px;padding:12px}
+.lim{margin-top:20px;font-size:13px;color:var(--faint);max-width:500px;line-height:1.5}
+.nogl #gl{display:none}
+@media (max-width:820px){
+  .vig{background:linear-gradient(0deg,rgba(38,28,96,.9) 0%,rgba(38,28,96,.55) 44%,rgba(38,28,96,0) 68%)}
+  .sc{padding:0 22px 8vh;min-height:110vh;align-items:flex-end}
+  .hero{padding-bottom:10vh}.hero-ilu{top:76px;right:50%;transform:translateX(50%);height:34vh}
+  .end{padding-bottom:8vh}
+  .stk{height:96px}
+  .prog{display:none}.brand small{display:none}.brand{font-size:13.5px;white-space:nowrap;gap:8px}.brand img{width:30px;height:30px}.bar{gap:8px}.bar .pill{font-size:12px;padding:7px 11px}.bar .pill:not(.mint){display:none}
+  .nums div{min-width:0;flex:1}.nums b{font-size:24px}
+  .cta{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sc .tx{transition:none}.hint span{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div>
+
+<header class="bar">
+  <a class="brand" href="https://zidnz.github.io/pp26-2/Frontend/observatorio/"><img src="img/logo.webp" alt="">Observatorio del Cuidado<small>La red de Marisol</small></a>
+  <div class="sp"></div>
+  <a class="pill" href="../../#observatorio">&larr; Portafolio</a>
+  <a class="pill mint" href="https://zidnz.github.io/pp26-2/Frontend/">Probar RedCare</a>
+</header>
+
+<nav class="prog" id="prog" aria-label="Escenas"></nav>
+
+<main>
+  <section class="sc hero" id="s0" data-t="Inicio">
+    <img class="hero-ilu" src="img/hero.webp" alt="Ilustración de Marisol con su mamá y una cuidadora de relevo">
+    <div class="tx">
+      <div class="eb">Observatorio del Cuidado · RedCare</div>
+      <h1>Una red que cuida a quien cuida</h1>
+      <span class="lead">Los datos que cuidan</span>
+      <p>Muchas personas cuidan a alguien todos los días, sin pago y sin relevo. Esta es la historia de un hogar contada como la ve RedCare: las <b>personas son nodos</b> y las <b>horas de cuidado son hilos</b>.</p>
+      <div class="hint"><span></span>Desliza</div>
+    </div>
+  </section>
+
+  <section class="sc" id="s1" data-t="El hogar">
+    <div class="tx">
+      <img class="stk" src="img/hogar.webp" alt="Ilustración de una abuela con su familia" loading="lazy">
+      <div class="eb">01 · El hogar</div>
+      <h2>Este es el hogar <em>de Marisol.</em></h2>
+      <p>Marisol tiene 47 años. Cuida a su mamá, <b>Elvira (82)</b>, a sus hijos <b>Ana (14)</b> y <b>Beto (9)</b> y a su nieto <b>Nico (3)</b>. Su esposo, <b>Tomás</b>, ayuda con Nico.</p>
+      <span class="tag">Caso inventado del prototipo (C-0001) con datos sintéticos</span>
+    </div>
+  </section>
+
+  <section class="sc" id="s2" data-t="Las horas">
+    <div class="tx">
+      <div class="eb">02 · Las horas</div>
+      <h2>Cada hora <em>es un hilo.</em></h2>
+      <p>Cada línea son las horas por semana que una persona da a otra; entre más gruesa, más horas. En este hogar se dan <b>136 horas de cuidado a la semana</b>, y <b>126</b> salen de Marisol.</p>
+      <div class="nums"><div class="l"><b>136 h</b><span>de cuidado por semana</span></div><div class="l"><b>126 h</b><span>las da Marisol</span></div><div><b>10 h</b><span>las da Tomás</span></div></div>
+    </div>
+  </section>
+
+  <section class="sc" id="s3" data-t="Fragilidad">
+    <div class="tx">
+      <img class="stk" src="img/agotada.webp" alt="Ilustración de una cuidadora agotada junto a su mamá" loading="lazy">
+      <div class="eb">03 · Fragilidad</div>
+      <h2>Todo pasa <em>por un solo nodo.</em></h2>
+      <p>La fragilidad mide qué parte de las horas aporta una sola persona. Aquí es <b>0.93</b>. Y aun así no alcanza: Elvira necesita <b>70 horas</b> a la semana y recibe 40.</p>
+      <div class="nums"><div class="c"><b>0.93</b><span>fragilidad</span></div><div class="c"><b>30 h</b><span>sin cubrir</span></div></div>
+    </div>
+  </section>
+
+  <section class="sc" id="s4" data-t="Si falta">
+    <div class="tx">
+      <img class="stk" src="img/dolor.webp" alt="Ilustración de una cuidadora con dolor entre las tareas de la casa" loading="lazy">
+      <div class="eb">04 · Si falta</div>
+      <h2>Si Marisol falta, <em>la red se cae.</em></h2>
+      <p>Las horas no desaparecen con quien las da. Si Marisol se enferma o ya no puede, <b>Elvira, Ana y Beto</b> se quedan sin nadie que los cuide. Solo Nico conserva las 10 horas de Tomás.</p>
+      <div class="nums"><div class="c"><b>156 h</b><span>sin cubrir</span></div><div class="c"><b>3 de 4</b><span>sin cuidado</span></div></div>
+    </div>
+  </section>
+
+  <section class="sc" id="s5" data-t="RedCare">
+    <div class="tx">
+      <img class="stk" src="img/llega.webp" alt="Ilustración de una cuidadora de relevo llegando a la puerta" loading="lazy">
+      <div class="eb">05 · RedCare</div>
+      <h2>Entra <em>RedCare.</em></h2>
+      <p>RedCare no reparte relevos al azar: prioriza. Una entrevista estima cuántas horas cuida Marisol a la semana y la regla del programa da prioridad a quien cuida <b>40 horas o más</b>. Después propone a una persona de relevo <b>certificada</b>.</p>
+      <div class="nums"><div class="l"><b>56 h</b><span>según la entrevista</span></div><div class="m"><b>Dentro</b><span>de la regla de 40 h</span></div></div>
+    </div>
+  </section>
+
+  <section class="sc" id="s6" data-t="El relevo">
+    <div class="tx">
+      <img class="stk" src="img/descanso.webp" alt="Ilustración de la cuidadora descansando mientras el relevo acompaña a la abuela" loading="lazy">
+      <div class="eb">06 · El relevo</div>
+      <h2>Rosa toma <em>seis horas.</em></h2>
+      <p>Martes y jueves a las 9:00, Rosa acompaña a Elvira. No resuelve todo, pero Marisol <b>deja de ser el único nodo</b> que sostiene a Elvira: si un día Marisol falta, Elvira ya no se queda sola.</p>
+      <div class="chips"><span>Acompañamiento y supervisión</span><span>Apoyo en higiene personal</span><span>Apoyo para moverse en casa</span></div>
+      <div class="nums"><div class="m"><b>30 → 24 h</b><span>sin cubrir</span></div><div class="m"><b>0.93 → 0.89</b><span>fragilidad</span></div></div>
+    </div>
+  </section>
+
+  <section class="sc end" id="s7" data-t="Explora">
+    <div class="tx">
+      <img class="stk" src="img/equipo.webp" alt="Ilustración del equipo de relevos" loading="lazy">
+      <div class="eb">Del hogar al territorio</div>
+      <h2>Explora <em>el Observatorio.</em></h2>
+      <p>El Observatorio reúne la ENASIC 2022 y el Censo 2020 para decidir dónde, a quién y en qué orden llegar. RedCare lleva esa decisión a cada hogar.</p>
+      <div class="cta"><a class="btn" href="https://zidnz.github.io/pp26-2/Frontend/observatorio/"><small>Explora los datos</small><b>Observatorio del Cuidado</b><span>zidnz.github.io/pp26-2</span></a><a class="btn" href="https://zidnz.github.io/pp26-2/Frontend/"><small>Prueba el prototipo</small><b>RedCare</b><span>Prototipo · datos simulados</span></a><a class="btn wide" href="../../#observatorio">Ver el proyecto en el portafolio &rarr;</a></div>
+      <p class="lim">El hogar de Marisol es un caso inventado con datos sintéticos; las cifras salen de la lógica de la red del prototipo. El Observatorio no prueba que el relevo reduzca el daño.</p>
+    </div>
+  </section>
+</main>
+
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.min.js"}}</script>
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll(".sc")),P=document.getElementById("prog");
+  S.forEach(function(s){var a=document.createElement("a");a.href="#"+s.id;a.setAttribute("aria-label",s.dataset.t);P.appendChild(a)});
+  var dots=[].slice.call(P.children);
+  function upd(){var c=innerHeight*.55,best=0;S.forEach(function(s,i){var r=s.getBoundingClientRect();if(r.top<c)best=i;s.classList.toggle("on",r.top<innerHeight*.72&&r.bottom>innerHeight*.2)});dots.forEach(function(d,i){d.classList.toggle("on",i===best)})}
+  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+})();
+</script>
+<script type="module">
+import * as THREE from "three";
+const cv=document.getElementById("gl");
+let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){document.body.classList.add("nogl")}
+if(R){
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x4a3a9e,16,50);
+const cam=new THREE.PerspectiveCamera(40,1,.1,200);
+scene.add(new THREE.AmbientLight(0xcdbdf0,.55));
+const kl=new THREE.DirectionalLight(0xffffff,1.6);kl.position.set(3,5,7);scene.add(kl);
+
+const C={lav:new THREE.Color(0xaa95d1),lav2:new THREE.Color(0xcdbdf0),amber:new THREE.Color(0xe3b25a),mint:new THREE.Color(0x7ee0d0),coral:new THREE.Color(0xff8fa8),gray:new THREE.Color(0x5a5f78)};
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function tex(w,h,draw){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const glowT=tex(128,128,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(.25,"rgba(255,255,255,.55)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,w,h)});
+function glow(color,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.setScalar(size);return s}
+function label(lines,w=520,h=150){const t=tex(w,h,()=>{});const m=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false});const s=new THREE.Sprite(m);
+  s.userData.set=(l1,l2,col)=>{const g=t.image.getContext("2d");g.clearRect(0,0,w,h);g.textAlign="center";g.fillStyle="rgba(44,28,104,.82)";g.beginPath();g.roundRect(w/2-200,8,400,h-16,40);g.fill();g.strokeStyle="rgba(205,190,255,.45)";g.lineWidth=3;g.stroke();
+    g.fillStyle=col||"#ffffff";g.font="800 46px Inter,Arial";g.fillText(l1,w/2,66);g.fillStyle="#ddd6f5";g.font="600 32px Inter,Arial";g.fillText(l2||"",w/2,112);t.needsUpdate=true};
+  s.userData.set(lines[0],lines[1]);s.scale.set(1.3*w/h*.55,1.3*.55,1);s.renderOrder=10;return s}
+
+const stage=new THREE.Group();scene.add(stage);
+
+/* fondo: muchas redes */
+const far=new THREE.Group();scene.add(far);
+{const N=220,pts=[],cols=[];for(let i=0;i<N;i++){const r=9+Math.random()*16,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);pts.push(V(r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph)*.6,r*Math.sin(ph)*Math.sin(th)-4))}
+ const pos=new Float32Array(N*3);pts.forEach((p,i)=>{pos[i*3]=p.x;pos[i*3+1]=p.y;pos[i*3+2]=p.z});
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const dotT=tex(64,64,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(.4,"rgba(255,255,255,.6)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,w,h)});
+ far.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.36,map:dotT,color:0xffb3d1,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending})));
+ const seg=[];for(let i=0;i<N;i++){let best=[];for(let j=0;j<N;j++)if(i!==j)best.push([pts[i].distanceToSquared(pts[j]),j]);best.sort((a,b)=>a[0]-b[0]);for(let k=0;k<2;k++){const j=best[k][1];if(j>i)seg.push(pts[i].x,pts[i].y,pts[i].z,pts[j].x,pts[j].y,pts[j].z)}}
+ const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(seg,3));
+ far.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xd8c8ff,transparent:true,opacity:.35})));
+ /* algunos relevos verdes en otras redes */
+ for(let k=0;k<14;k++){const p=pts[(k*37)%N];const gm=glow(C.mint,.9);gm.position.copy(p);far.add(gm)}}
+
+/* el hogar de Marisol (caso C-0001) */
+const P={marisol:{n:"Marisol",s:"47 · hija",p:V(0,0,0),r:.42,c:C.lav},elvira:{n:"Elvira",s:"82 · madre",p:V(-2.1,1.45,.4),r:.32,c:C.amber},
+  ana:{n:"Ana",s:"14 · hija",p:V(1.7,1.85,-.4),r:.26,c:C.amber},beto:{n:"Beto",s:"9 · hijo",p:V(2.75,-.35,.35),r:.24,c:C.amber},
+  nico:{n:"Nico",s:"3 · nieto",p:V(.55,-2.05,-.3),r:.22,c:C.amber},tomas:{n:"Tomás",s:"51 · esposo",p:V(2.75,-2.75,-.9),r:.28,c:C.lav2},
+  rosa:{n:"Rosa",s:"relevo certificada",p:V(-3.9,2.75,1.1),r:.3,c:C.mint}};
+const REL=[["marisol","elvira",40],["marisol","ana",20],["marisol","beto",20],["marisol","nico",46],["tomas","nico",10],["rosa","elvira",6]];
+const sphere=new THREE.SphereGeometry(1,40,28);
+for(const k in P){const d=P[k];const g=new THREE.Group();g.position.copy(d.p);
+  d.mat=new THREE.MeshStandardMaterial({color:d.c.clone(),emissive:d.c.clone(),emissiveIntensity:.55,roughness:.35,metalness:.1});
+  d.mesh=new THREE.Mesh(sphere,d.mat);d.mesh.scale.setScalar(d.r);g.add(d.mesh);
+  d.halo=glow(d.c.clone(),d.r*5.2);g.add(d.halo);
+  d.lab=label([d.n,d.s]);d.lab.position.set(0,d.r+.42,0);g.add(d.lab);
+  d.g=g;stage.add(g)}
+/* hilos */
+const E=REL.map(([a,b,h])=>{const A=P[a].p,B=P[b].p,mid=A.clone().add(B).multiplyScalar(.5);mid.z+=.6;mid.y+=.25;
+  const curve=new THREE.QuadraticBezierCurve3(A.clone(),mid,B.clone());
+  const geo=new THREE.TubeGeometry(curve,64,.018+Math.sqrt(h)*.012,10,false);
+  const mat=new THREE.MeshStandardMaterial({color:(a==="rosa"?C.mint:C.lav2).clone(),emissive:(a==="rosa"?C.mint:C.lav).clone(),emissiveIntensity:.7,transparent:true,roughness:.4});
+  const m=new THREE.Mesh(geo,mat);stage.add(m);
+  const pulses=[];for(let i=0;i<Math.max(2,Math.round(h/8));i++){const s=glow(a==="rosa"?C.mint:C.lav2,.32);stage.add(s);pulses.push(s)}
+  const hl=label([h+" h",""],300,110);hl.userData.set(h+" h","");hl.scale.set(.95,.35,1);hl.position.copy(curve.getPoint(.5));stage.add(hl);
+  return {a,b,h,curve,m,mat,count:geo.index.count,pulses,hl}});
+/* anillo de horas de Elvira: necesita 70 */
+function arc(r,t,frac,color){return new THREE.Mesh(new THREE.TorusGeometry(r,t,10,90,Math.PI*2*Math.max(frac,.001)),new THREE.MeshBasicMaterial({color,transparent:true}))}
+const need=new THREE.Group();P.elvira.g.add(need);
+let needGot=-1,needA,needB;
+function setNeed(got){if(got===needGot)return;needGot=got;if(needA){need.remove(needA,needB);needA.geometry.dispose();needB.geometry.dispose()}
+  const f=got/70;needA=arc(.62,.045,f,0xe3b25a);needB=arc(.62,.03,1-f,0xff8fa8);needB.rotation.z=Math.PI*2*f;need.add(needA,needB)}
+setNeed(40);need.rotation.z=Math.PI/2;
+/* anillo de fragilidad de Marisol */
+const fragG=new THREE.Group();P.marisol.g.add(fragG);let fragV=-1,fragM;
+function setFrag(v){v=Math.round(v*100)/100;if(v===fragV)return;fragV=v;if(fragM){fragG.remove(fragM);fragM.geometry.dispose()}fragM=arc(.78,.05,v,0xff8fa8);fragG.add(fragM)}
+setFrag(.93);fragG.rotation.z=Math.PI/2;
+/* anillo de entrevista */
+const scan=new THREE.Mesh(new THREE.TorusGeometry(.95,.02,8,90),new THREE.MeshBasicMaterial({color:0x7dd1c1,transparent:true}));P.marisol.g.add(scan);
+
+/* cámara */
+const CAM=[[V(0,1.5,30),V(0,0,-3)],[V(.4,.5,12.5),V(0,0,0)],[V(0,.4,12),V(0,-.1,0)],[V(-.4,.5,11),V(-.2,.1,0)],[V(0,.3,12),V(0,-.1,0)],[V(.4,.4,12),V(0,0,0)],[V(-.8,.9,12),V(-.4,.3,0)],[V(0,3,34),V(0,0,-4)]];
+const secs=[...document.querySelectorAll(".sc")];
+let F=0,wide=true;
+function target(){const y=scrollY+innerHeight*.5,c=secs.map(s=>s.offsetTop+s.offsetHeight*.5);if(y<=c[0])return 0;for(let i=0;i<c.length-1;i++)if(y<c[i+1])return i+(y-c[i])/(c[i+1]-c[i]);return c.length-1}
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wide=w>820}
+addEventListener("resize",size);size();
+const tp=V(0,0,0),tq=V(0,0,0),tmpC=new THREE.Color();
+
+function frame(time){
+  const t=RM?0:time/1000;F+=(target()-F)*(RM?1:.08);const f=F;
+  stage.position.set(wide?2.6:-.35,wide?0:.6,0);
+  const i=Math.min(6,Math.floor(f)),u=ss(0,1,f-i),A=CAM[i],B=CAM[Math.min(7,i+1)];
+  tp.lerpVectors(A[0],B[0],u);tq.lerpVectors(A[1],B[1],u);
+  const k=wide?1:2.05,ox=wide?.9:0;
+  const ly=wide?stage.position.y:stage.position.y-2.6;cam.position.set(tp.x+ox,(wide?tp.y:tp.y*1.2)+ly,tp.z*k);cam.lookAt(tq.x+ox,tq.y+ly,tq.z);
+
+  far.rotation.y=t*.012+f*.05;far.children[0].material.opacity=.8*(1-ss(.4,1,f))+.8*ss(6.4,7,f)*.9+.12;
+  far.children[1].material.opacity=.35*(1-ss(.4,1,f))+.3*ss(6.4,7,f)+.05;
+
+  /* personas */
+  const off=ss(3.55,3.85,f)*(1-ss(4.45,4.75,f));
+  ["marisol","elvira","ana","beto","nico","tomas"].forEach((kk,j)=>{const d=P[kk];const a=ss(.55+j*.05,.95+j*.05,f);
+    d.g.visible=a>.002;d.g.scale.setScalar(Math.max(a,.001));d.g.position.set(d.p.x,d.p.y+Math.sin(t*.8+j)*.06,d.p.z);
+    let col=d.c;if(kk==="marisol")col=tmpC.copy(d.c).lerp(C.gray,off);
+    else if(["elvira","ana","beto"].includes(kk)){const rosaHelps=kk==="elvira"?ss(5.6,5.9,f):0;col=tmpC.copy(d.c).lerp(C.coral,off*(1-rosaHelps))}
+    d.mat.color.copy(col);d.mat.emissive.copy(col);d.mat.emissiveIntensity=kk==="marisol"?.55*(1-off*.85):.55;
+    d.halo.material.color.copy(col);d.halo.material.opacity=kk==="marisol"?1-off*.9:1;
+    d.lab.material.opacity=a*(1-ss(6.5,6.9,f))});
+  /* Rosa llega */
+  const rin=ss(4.8,5.12,f),rd=P.rosa;rd.g.visible=rin>.002;rd.g.scale.setScalar(Math.max(rin,.001));
+  rd.g.position.set(lerp(7,rd.p.x,rin),lerp(5,rd.p.y,rin)+Math.sin(t*.8)*.06,lerp(-8,rd.p.z,rin));rd.lab.material.opacity=rin*(1-ss(6.5,6.9,f));
+
+  /* hilos */
+  E.forEach((e,j)=>{let g=e.a==="rosa"?ss(5.55,5.95,f):ss(1.2+j*.06,1.62+j*.06,f);
+    const cut=e.a==="marisol"?off:0;const vis=g*(1-cut);
+    e.m.visible=vis>.002;e.m.geometry.setDrawRange(0,Math.floor(e.count*g/6)*6);e.mat.opacity=.9*(1-cut*.9);
+    e.pulses.forEach((s,q)=>{const pp=((t*.18*(e.h/20+.6)+q/e.pulses.length)%1);s.visible=g>.98&&cut<.5;s.position.copy(e.curve.getPoint(pp));s.material.opacity=(1-cut)*.9});
+    const lh=e.a==="rosa"?ss(5.9,6.05,f)*(1-ss(6.5,6.8,f)):ss(1.7,1.95,f)*(1-ss(2.6,2.9,f));e.hl.visible=lh>.01;e.hl.material.opacity=lh});
+
+  /* fragilidad y horas que faltan */
+  const fr=ss(2.55,2.95,f)*(1-ss(6.5,6.8,f));fragG.visible=fr>.01&&off<.5;fragM.material.opacity=fr;fragG.rotation.y=t*.2;
+  const rosaH=ss(5.85,6.0,f);setFrag(lerp(.926,.887,rosaH));
+  need.visible=fr>.01;needA.material.opacity=fr;needB.material.opacity=fr;
+  setNeed(Math.round(off>.5?(rosaH>.5?6:0):40+6*rosaH));
+  /* entrevista */
+  const sc=ss(4.6,4.8,f)*(1-ss(5.25,5.45,f));scan.visible=sc>.01;scan.material.opacity=sc;scan.scale.setScalar(.8+.5*((t*1.2)%1));
+
+  R.render(scene,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
