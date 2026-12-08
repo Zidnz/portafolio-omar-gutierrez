@@ -28,6 +28,7 @@ a{color:inherit}
 #stage{position:fixed;inset:0;z-index:1;overflow:hidden;background:#03180e}
 #stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;visibility:hidden;transform-origin:72% 55%;will-change:transform,opacity}
 #stage img.on{visibility:visible}
+#seq{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;transform:scale(1.02);transform-origin:72% 55%}
 .vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(3,24,14,.78) 0%,rgba(3,24,14,.35) 38%,rgba(3,24,14,0) 60%),radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(2,14,8,.65) 100%)}
 .bar{position:fixed;top:0;left:0;right:0;z-index:10;height:58px;display:flex;align-items:center;gap:14px;padding:0 clamp(16px,4vw,48px);background:linear-gradient(180deg,rgba(3,24,14,.85),rgba(3,24,14,0))}
 .brand{font-weight:700;letter-spacing:-.01em;text-decoration:none}
@@ -65,6 +66,7 @@ h1 em,h2 em{display:block;font-style:italic;color:var(--gold2)}
 .btn:hover{transform:translateY(-1px)}
 .lim{margin-top:22px;font-size:13px;color:var(--faint);max-width:440px;line-height:1.5}
 @media (max-width:820px){
+  #seq{height:66vh;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
   #stage img{height:66vh;object-position:74% 50%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
   .vig{background:linear-gradient(0deg,rgba(3,24,14,.92) 0%,rgba(3,24,14,.55) 40%,rgba(3,24,14,0) 65%)}
   .sc{padding:0 22px 9vh;min-height:110vh}
@@ -181,22 +183,40 @@ h1 em,h2 em{display:block;font-style:italic;color:var(--gold2)}
 })();
 </script>
 <script>
-/* escenas: cada sección tiene su imagen; el scroll mueve un zoom lento y la transición entre imágenes */
+/* escenas: cada sección tiene su imagen. Si una transición tiene clip (secuencia de cuadros), el scroll recorre
+   sus cuadros en un canvas; si no, la imagen saliente se acerca y se desvanece mientras entra la siguiente. */
 (function(){
-  var imgs=[].slice.call(document.querySelectorAll("#stage img")),secs=[].slice.call(document.querySelectorAll(".sc"));
-  var MAP=[0,1,2,3,4,5,6,6];/* la sección final reutiliza la cadena */
+  var CLIPS={0:{dir:"seq/t1/",n:94}};/* transición i = de la escena i a la i+1 */
+  var stage=document.getElementById("stage"),imgs=[].slice.call(stage.querySelectorAll("img")),secs=[].slice.call(document.querySelectorAll(".sc"));
+  var MAP=[0,1,2,3,4,5,6,6];
   var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,F=0;
+  function pad(n){return("00"+n).slice(-3)}
+  function src(c,k){return c.dir+pad(k+1)+".webp"}
+  /* las imágenes fijas usan el primer o el último cuadro del clip para que no haya saltos */
+  for(var k=0;k<7;k++){if(CLIPS[k-1])imgs[k].src=src(CLIPS[k-1],CLIPS[k-1].n-1);else if(CLIPS[k])imgs[k].src=src(CLIPS[k],0)}
+  var cv=document.createElement("canvas");cv.id="seq";stage.appendChild(cv);var cx=cv.getContext("2d");
+  Object.keys(CLIPS).forEach(function(i){var c=CLIPS[i];c.f=[];for(var k=0;k<c.n;k++){(function(k){var im=new Image();im.decoding="async";im.onload=function(){im.ok=1};c.f[k]=im;setTimeout(function(){im.src=src(c,k)},k*12)})(k)}});
+  function size(){var r=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r)}
+  addEventListener("resize",size);size();
+  var last=null;
+  function draw(im){if(im===last)return;last=im;var W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(W/iw,H/ih),w=iw*s,h=ih*s,fx=innerWidth>820?.7:.74;
+    cx.clearRect(0,0,W,H);cx.drawImage(im,(W-w)*fx,(H-h)*.5,w,h)}
+  function near(c,k){for(var d=0;d<c.n;d++){if(c.f[k-d]&&c.f[k-d].ok)return c.f[k-d];if(c.f[k+d]&&c.f[k+d].ok)return c.f[k+d]}return null}
   function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
   function target(){var y=scrollY+innerHeight*.5,c=secs.map(function(s){return s.offsetTop+s.offsetHeight*.5});if(y<=c[0])return 0;for(var i=0;i<c.length-1;i++)if(y<c[i+1])return i+(y-c[i])/(c[i+1]-c[i]);return c.length-1}
   function frame(){
     var T=target();F+=(T-F)*(RM?1:.12);var f=F,i=Math.floor(f),u=f-i;
-    var a=MAP[Math.min(i,7)],b=MAP[Math.min(i+1,7)];
-    /* la transición ocupa el tramo central entre dos escenas */
-    var x=ss(.35,.75,u);
+    var clip=CLIPS[i];
+    if(clip&&u>.001&&u<.999){
+      var im=near(clip,Math.round(ss(.1,.9,u)*(clip.n-1)));
+      if(im){draw(im);cv.style.visibility="visible";imgs.forEach(function(x){x.style.visibility="hidden"});requestAnimationFrame(frame);return}
+    }
+    cv.style.visibility="hidden";last=null;
+    var a=MAP[Math.min(i,7)],b=MAP[Math.min(i+1,7)],x=clip?(u>=.5?1:0):ss(.35,.75,u);
     imgs.forEach(function(im,k){
       var op=0,sc=1,tx=0;
-      if(k===a&&k===b){op=1;sc=1.02+.1*(i===7||i===6?Math.min(1,f-6):0)}
-      else if(k===a){op=1-x;sc=1.02+.06*u+.1*x;tx=-x*1.5}
+      if(k===a&&k===b){op=1;sc=1.02+.1*(i>=6?Math.min(1,f-6):0)}
+      else if(k===a){op=1-x;sc=1.02+(clip?0:.06*u+.1*x);tx=-x*1.5}
       else if(k===b){op=x;sc=1.12-.1*x;tx=(1-x)*1.5}
       if(op>0){im.style.opacity=op;im.style.transform="translateX("+tx+"%) scale("+sc+")";im.style.filter=op<1?"blur("+((1-op)*6).toFixed(1)+"px)":"none";im.style.visibility="visible"}
       else im.style.visibility="hidden"});
